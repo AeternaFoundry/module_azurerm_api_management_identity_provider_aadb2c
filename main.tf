@@ -18,5 +18,15 @@ resource "azurerm_api_management_identity_provider_aadb2c" "api_management_ident
   client_library         = each.value.client_library
   password_reset_policy  = each.value.password_reset_policy
   profile_editing_policy = each.value.profile_editing_policy
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
